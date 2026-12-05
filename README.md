@@ -2,7 +2,7 @@
 
 Assistant qui répond aux questions des jardiniers amateurs sur la culture des légumes, des petits fruits et des aromatiques du potager. Il cherche la réponse dans un corpus de documents publics, la rédige avec un LLM et cite ses sources. Sa qualité est mesurée sur un jeu de questions de test.
 
-> **État du projet :** étape 1 (cadrage) terminée. Les sections marquées « à venir » seront complétées au fil des étapes.
+> **État du projet :** étape 1 (cadrage) terminée, étape 2 (collecte des documents) en cours. Les sections marquées « à venir » seront complétées au fil des étapes.
 
 ## 1. Cadrage
 
@@ -78,4 +78,11 @@ L'assistant répond : « Je ne trouve pas cette information dans mes documents. 
 Le moteur (recherche et rédaction de la réponse) est séparé de l'interface : l'interface ne fait qu'appeler une fonction qui reçoit une question et renvoie une réponse avec ses sources. Ce moteur pourrait donc être intégré à une application de gestion de potager, pour répondre aux questions de culture directement depuis la fiche d'une plante.
 
 ## Sources et licences
-*À venir : liste des documents du corpus, avec leur source et leur licence.*
+Les documents ne sont pas publiés dans ce dépôt : le script `src/ingest.py` les télécharge depuis leur source d'origine.
+
+| Source | Documents | Licence et conditions |
+|---|---|---|
+| [Wikipédia en français](https://fr.wikipedia.org) | 20 articles, un par espèce | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) : réutilisation libre, avec citation de la source et partage dans les mêmes conditions en cas de redistribution |
+| [Bruxelles Environnement](https://environnement.brussels) | Info-fiches potager n° 6 « Les légumes faciles à cultiver » et n° 7 « Arbustes à petits fruits » (2012) | Réutilisation autorisée et encouragée avec mention de la source ([mentions légales](https://environnement.brussels/citoyen/mentions-legales)). Ce n'est pas une licence ouverte : Bruxelles Environnement conserve ses droits, notamment sur les photos. Le projet n'utilise que le texte, ne redistribue pas les fiches et cite systématiquement la source. |
+
+Pour chaque document, le corpus conserve le titre, l'adresse, la licence, la date de version ou de publication et la date de téléchargement, ainsi que le numéro de page pour les PDF.

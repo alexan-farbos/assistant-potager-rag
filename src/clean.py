@@ -100,6 +100,20 @@ def join_wrapped_lines(lines):
     return joined
 
 
+def detect_pdf_heading(line):
+    """Return (level, title) if the line is a heading of a PDF sheet, otherwise None."""
+    # Un titre est écrit en majuscules et contient au moins deux lettres (cela écarte les listes comme "1. Supprimez...")
+    letters = [char for char in line if char.isalpha()]
+    if len(letters) < 2 or line != line.upper():
+        return None
+    # Titre numéroté, comme "2.2. MARS - AVRIL" : le niveau est le nombre de numéros
+    match = PDF_HEADING.match(line)
+    if match:
+        return len(match.group(1).split(".")), match.group(2)
+    # Titre sans numéro, comme "TYPE DE SOL" dans la fiche de l'Ontario : niveau 1
+    return 1, line
+
+
 def build_pdf_section(path, page_number, lines):
     """Return a list with one section built from the given lines, or an empty list if there is no text."""
     text = normalize_text("\n".join(join_wrapped_lines(lines)))
@@ -119,16 +133,17 @@ def split_pdf(document):
         current_lines = []
 
         for line in lines:
-            match = PDF_HEADING.match(line)
-            # Un vrai titre est numéroté et écrit en majuscules (cela écarte les listes numérotées comme "1. Supprimez...")
-            is_heading = match and match.group(2) == match.group(2).upper() and any(char.isalpha() for char in match.group(2))
-            if is_heading:
+            # Ignore les numéros de page, seuls sur leur ligne
+            if line.isdigit():
+                continue
+            heading = detect_pdf_heading(line)
+            if heading:
                 # Enregistre la section précédente avant de changer de titre
                 sections.extend(build_pdf_section(path, page["page"], current_lines))
                 current_lines = []
-                level = len(match.group(1).split("."))
+                level, title = heading
                 path = {key: value for key, value in path.items() if key < level}
-                path[level] = match.group(2)
+                path[level] = title
             else:
                 current_lines.append(line)
 

@@ -43,21 +43,38 @@ WIKIPEDIA_TITLES = [
 WIKIPEDIA_LICENSE = "CC BY-SA 4.0"
 WIKIPEDIA_LICENSE_URL = "https://creativecommons.org/licenses/by-sa/4.0/deed.fr"
 
-# --- Source 2 : fiches PDF de Bruxelles Environnement ---
+# --- Source 2 : fiches PDF (chaque fiche indique sa source et sa licence) ---
 
-BRUSSELS_LICENSE = "Réutilisation autorisée avec mention de la source (Bruxelles Environnement)"
-BRUSSELS_LICENSE_URL = "https://environnement.brussels/citoyen/mentions-legales"
+BRUSSELS = {
+    "source": "Bruxelles Environnement",
+    "license": "Réutilisation autorisée avec mention de la source (Bruxelles Environnement)",
+    "license_url": "https://environnement.brussels/citoyen/mentions-legales",
+}
+
+ONTARIO = {
+    "source": "Ministère de l'Agriculture de l'Ontario (MAAARO)",
+    "license": "Reproduction non commerciale autorisée avec mention de la source (© Imprimeur du Roi pour l'Ontario)",
+    "license_url": "https://www.ontario.ca/fr/page/droits-dauteur-imprimeur-de-la-reine-pour-lontarioc",
+}
 
 PDF_SOURCES = [
     {
+        **BRUSSELS,
         "title": "Info-fiche potager 6 : Les légumes faciles à cultiver",
         "url": "https://document.environnement.brussels/opac_css/elecfile/IF_Potager_06_Legumes_faciles_FR.pdf",
         "published": "2012-05-23",
     },
     {
+        **BRUSSELS,
         "title": "Info-fiche potager 7 : Arbustes à petits fruits",
         "url": "https://document.environnement.brussels/opac_css/elecfile/IF_Potager_07_Arbustes_petits_fruits_FR.PDF",
         "published": "2012-05-23",
+    },
+    {
+        **ONTARIO,
+        "title": "Fiche technique 22-036 : Culture des fraises dans le jardin",
+        "url": "https://files.ontario.ca/omafra-growing-strawberries-for-home-gardens-22-036-fr-2023-03-15.pdf",
+        "published": "2022-09",
     },
 ]
 
@@ -132,9 +149,9 @@ def fetch_pdf(source):
     return {
         "title": source["title"],
         "url": source["url"],
-        "source": "Bruxelles Environnement",
-        "license": BRUSSELS_LICENSE,
-        "license_url": BRUSSELS_LICENSE_URL,
+        "source": source["source"],
+        "license": source["license"],
+        "license_url": source["license_url"],
         "published": source["published"],
         "retrieved_at": now_utc(),
         "pages": pages,
