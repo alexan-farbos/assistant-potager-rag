@@ -9,7 +9,9 @@ SECTIONS_PATH = PROJECT_DIR / "data" / "processed" / "sections.jsonl"
 CHUNKS_DIR = PROJECT_DIR / "data" / "chunks"
 
 # Tailles maximales comparées à l'étape 7, en mots
-CHUNK_SIZES = [150, 300, 500]
+# 250 est la plus grande taille qui tient dans les 512 tokens de multilingual-e5-small (mesuré : 1,72 token par mot)
+# 500 servira seulement à tester un modèle qui accepte des textes plus longs
+CHUNK_SIZES = [150, 250, 500]
 
 # Chevauchement : part de la taille répétée au début du chunk suivant (15 %)
 OVERLAP_RATIO = 0.15
