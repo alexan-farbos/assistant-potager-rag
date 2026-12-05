@@ -1,0 +1,81 @@
+# Assistant de jardinage : un RAG sur la culture du potager
+
+Assistant qui répond aux questions des jardiniers amateurs sur la culture des légumes, des petits fruits et des aromatiques du potager. Il cherche la réponse dans un corpus de documents publics, la rédige avec un LLM et cite ses sources. Sa qualité est mesurée sur un jeu de questions de test.
+
+> **État du projet :** étape 1 (cadrage) terminée. Les sections marquées « à venir » seront complétées au fil des étapes.
+
+## 1. Cadrage
+
+### Utilisateur visé
+Un jardinier amateur en France, débutant à intermédiaire, qui cultive un potager.
+
+### Besoin
+Savoir **comment cultiver** une espèce du potager : quand et comment semer ou planter, l'entretenir, la protéger et la récolter.
+
+### Types de questions
+| Thème | Exemple |
+|---|---|
+| Semis et plantation | « Quand semer les carottes en pleine terre ? » |
+| Espacement | « Quel espacement entre deux plants de courgette ? » |
+| Arrosage | « Faut-il arroser les tomates tous les jours ? » |
+| Entretien | « Faut-il supprimer les gourmands de la tomate ? » |
+| Maladies et ravageurs courants | « Pourquoi les feuilles de mes tomates ont-elles des taches brunes ? » |
+| Récolte | « Comment savoir si mes pommes de terre sont prêtes ? » |
+
+### Périmètre : 21 espèces
+| Famille | Espèces |
+|---|---|
+| Légumes-fruits | tomate, courgette, concombre, poivron, potiron |
+| Légumes-racines | carotte, radis, betterave, pomme de terre |
+| Légumes-feuilles | laitue, chou |
+| Bulbes | oignon, ail, poireau |
+| Légumineuses | haricot vert, petit pois |
+| Petits fruits | fraisier, framboisier |
+| Aromatiques | basilic, ciboulette, persil |
+
+### Hors périmètre
+- Arbres fruitiers (taille, greffe) et plantes d'ornement
+- Identification d'une plante ou d'une maladie à partir d'une photo
+- Météo en temps réel
+- Dosage des produits de traitement : l'assistant renvoie vers l'étiquette du produit ou un professionnel
+
+Pour une question hors périmètre, l'assistant le dit clairement au lieu d'inventer une réponse.
+
+### Ce qu'est une bonne réponse
+- **Exacte** : fondée uniquement sur les documents du corpus
+- **Courte** : quelques phrases, directement utilisables au jardin
+- **Sourcée** : chaque réponse cite le ou les documents utilisés
+- **Située** : précise la région ou le climat quand cela change la réponse (par exemple les dates de semis)
+
+### Quand l'information est absente
+L'assistant répond : « Je ne trouve pas cette information dans mes documents. » Il ne complète pas avec ses propres connaissances.
+
+### Corpus prévu
+- 60 à 150 documents publics, dont la licence autorise la réutilisation
+- Articles Wikipédia en français (licence CC BY-SA 4.0), un par espèce, complétés par des fiches pratiques dont les droits auront été vérifiés
+- Pour chaque document : source, licence, date et, si possible, région
+
+### Critères de réussite
+- Un jeu d'évaluation de 30 à 50 questions, dont des questions sans réponse dans le corpus
+- Mesure de la recherche (le bon passage est-il retrouvé ?) et de la génération (la réponse est-elle fidèle, pertinente et exacte ?)
+- Comparaison d'au moins 3 configurations : LLM seul, RAG simple, RAG amélioré, avec le coût et le temps de réponse
+- Une application web en ligne
+- Quelques réponses relues par un jardinier expérimenté
+
+## 2. Architecture
+*À venir : schéma du pipeline (collecte → découpage → embeddings → index → recherche → réponse).*
+
+## 3. Installation et utilisation
+*À venir.*
+
+## 4. Évaluation et résultats
+*À venir : tableau comparatif des configurations.*
+
+## 5. Limites
+*À venir.*
+
+## 6. Perspectives
+Le moteur (recherche et rédaction de la réponse) est séparé de l'interface : l'interface ne fait qu'appeler une fonction qui reçoit une question et renvoie une réponse avec ses sources. Ce moteur pourrait donc être intégré à une application de gestion de potager, pour répondre aux questions de culture directement depuis la fiche d'une plante.
+
+## Sources et licences
+*À venir : liste des documents du corpus, avec leur source et leur licence.*

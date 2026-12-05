@@ -1,0 +1,13 @@
+# Environnement virtuel Python
+.venv/
+
+# Secrets : clés d'API (le fichier .env.example, lui, sera publié)
+.env
+
+# Données téléchargées : on publie le script qui les récupère, pas les textes
+data/
+
+# Fichiers générés automatiquement par Python et macOS
+__pycache__/
+*.pyc
+.DS_Store
