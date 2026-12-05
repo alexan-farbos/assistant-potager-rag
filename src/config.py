@@ -18,6 +18,13 @@ PASSAGE_PREFIX = "passage: "
 DEFAULT_CHUNK_SIZE = 250
 DEFAULT_TOP_K = 4
 
+# LLM qui rédige les réponses : Gemini, niveau gratuit (gemini-3.8-flash était saturé lors du premier test)
+LLM_MODEL = "gemini-3.6-flash"
+# Température basse : réponses factuelles et stables plutôt que créatives
+LLM_TEMPERATURE = 0.2
+# Niveau de réflexion du modèle (MINIMAL, LOW, MEDIUM, HIGH) ; None = réglage par défaut du modèle
+LLM_THINKING_LEVEL = "LOW"
+
 
 def collection_name(chunk_size, model_name=EMBEDDING_MODEL):
     """Return the ChromaDB collection name for a chunk size and a model, e.g. 'chunks_250w_multilingual-e5-small'."""
