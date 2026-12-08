@@ -18,13 +18,27 @@ PASSAGE_PREFIX = "passage: "
 DEFAULT_CHUNK_SIZE = 250
 DEFAULT_TOP_K = 4
 
-# LLM qui rédige les réponses : Gemini, niveau gratuit (gemini-3.8-flash était saturé lors du premier test)
-LLM_MODEL = "gemini-3.6-flash"
+# LLM qui rédige les réponses : Claude Haiku 5.5 (payant, environ 0,00015 $ par réponse)
+# Gemini gratuit a été abandonné pour l'assistant : 20 requêtes par jour sur les modèles Flash et indisponibilités fréquentes
+LLM_MODEL = "claude-haiku-5-5"
 # Température basse : réponses factuelles et stables plutôt que créatives
 LLM_TEMPERATURE = 0.2
-# Niveau de réflexion du modèle (MINIMAL, LOW, MEDIUM, HIGH) ; None = réglage par défaut du modèle
+# Longueur maximale d'une réponse, en tokens (obligatoire pour Claude)
+# 500 était trop juste : une réponse (q012) a été coupée avant d'écrire le moindre texte, car la réflexion interne compte dans ce total
+LLM_MAX_OUTPUT_TOKENS = 1500
+# Niveau de réflexion des modèles Gemini (MINIMAL, LOW, MEDIUM, HIGH) ; None = réglage par défaut du modèle
 LLM_THINKING_LEVEL = "LOW"
 
+# Prix en dollars par million de tokens (entrée, sortie), pour estimer le coût de chaque réponse
+# Source : page de tarifs d'Anthropic, relevée le 7 décembre 2026 (prompts de moins de 100 000 tokens)
+LLM_PRICES_PER_MILLION_TOKENS = {
+    "claude-haiku-5-5": (0.10, 0.50),
+    # Niveau gratuit de Gemini : aucun coût
+    "gemini-3.5-flash-lite": (0.0, 0.0),
+}
+
+# LLM « juge » de l'évaluation : un modèle d'une autre famille que l'assistant, pour limiter le biais d'auto-évaluation
+JUDGE_MODEL = "gemini-3.5-flash-lite"
 
 def collection_name(chunk_size, model_name=EMBEDDING_MODEL):
     """Return the ChromaDB collection name for a chunk size and a model, e.g. 'chunks_250w_multilingual-e5-small'."""

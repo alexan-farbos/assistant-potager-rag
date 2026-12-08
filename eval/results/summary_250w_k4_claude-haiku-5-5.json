@@ -1,0 +1,15 @@
+{
+  "configuration": "250w_k4_claude-haiku-5-5",
+  "refus_corrects": 1.0,
+  "faux_refus": 0.11428571428571428,
+  "bon_passage_retrouve": 0.8,
+  "bon_passage_cite": 0.8,
+  "reponses_exactes": 0.8,
+  "reponses_partielles": 0.05714285714285714,
+  "exactitude_moyenne": 0.8285714285714286,
+  "reponses_jugees": "35 sur 35",
+  "fidelite": 1.0,
+  "temps_median_s": 1.2874618339992594,
+  "tokens_entree_moyens": 1846.0666666666666,
+  "cout_total_usd": 0.0120143
+}
