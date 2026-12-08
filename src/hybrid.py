@@ -84,9 +84,3 @@ def hybrid_search(question, model, chunk_size, top_k):
     # Le champ "similarity" contient ici le score de fusion (plus il est haut, mieux le chunk est classé)
     return [{**hits_by_id[chunk_id], "similarity": fused_scores[chunk_id]} for chunk_id in best_ids]
 
-
-def retrieve(question, model, chunk_size, top_k, mode):
-    """Retrieve the top_k chunks with the chosen method: 'semantic' (embeddings only) or 'hybrid' (embeddings + BM25)."""
-    if mode == "hybrid":
-        return hybrid_search(question, model, chunk_size, top_k)
-    return search(question, model, chunk_size, top_k)

@@ -1,0 +1,36 @@
+id,species,category,question,rank,seconds
+q001,courgette,espacement,Quel espacement entre deux plants de courgette ?,1,0.189
+q002,radis,semis,Quand semer les radis ?,1,0.134
+q003,tomate,taille,Faut-il supprimer les gourmands de la tomate ?,,0.192
+q005,laitue,espacement,"J'ai des petits plants de laitue pommée, je les mets à quelle distance les uns des autres ?",1,0.182
+q006,chou,entretien,Est-ce que mon chou frisé va souffrir s'il gèle cet hiver ?,1,0.127
+q007,potiron,récolte,Comment savoir si mes potirons sont prêts à être cueillis ?,1,0.172
+q008,potiron,conservation,Où ranger mes potirons pour qu'ils se gardent tout l'hiver ?,2,0.13
+q009,courgette,récolte,Mes courgettes sont meilleures petites ou grosses ? À quelle taille je les cueille ?,1,0.203
+q010,oignon,espacement,"Je plante des bulbes d'oignons, quel écartement je dois laisser ?",7,0.21
+q011,oignon,récolte,Comment je sais que c'est le moment d'arracher mes oignons ?,6,0.211
+q012,betterave,éclaircissage,"Je voudrais récolter de grosses betteraves, comment je m'y prends ?",1,0.167
+q013,betterave,semis,Il est encore temps de semer des betteraves rouges fin juin ?,1,0.118
+q014,pomme de terre,espacement,Combien de place laisser entre mes pommes de terre quand je les plante ?,2,0.175
+q015,pomme de terre,plantation,Ça sert à quoi de faire germer les pommes de terre avant de les planter ?,2,0.174
+q016,tomate,plantation,Quand est-ce que je peux mettre mes plants de tomates au jardin ?,,0.135
+q017,tomate,plantation,Pourquoi certains jardiniers enterrent la tige des tomates quand ils les plantent ?,1,0.195
+q018,tomate,maladies,"Mes tomates ont des taches brunes couvertes d'une moisissure grise, c'est quoi ?",1,0.196
+q019,carotte,semis,Je peux faire mes carottes en godets puis les repiquer ?,1,0.162
+q020,carotte,sol,Pourquoi mes carottes sortent toutes tordues avec plusieurs pointes ?,7,0.211
+q021,poireau,plantation,"Mes poireaux en pépinière, je les repique quand ?",1,0.097
+q022,poireau,entretien,Comment avoir des poireaux avec un long blanc ?,2,0.208
+q023,haricot,semis,À partir de quand je peux semer mes haricots verts dehors sans protection ?,1,0.163
+q024,persil,semis,"J'ai semé du persil il y a trois semaines et rien ne sort, c'est normal ?",1,0.124
+q025,basilic,entretien,"Mon basilic commence à faire des fleurs, je fais quoi ?",1,0.203
+q026,concombre,association,Je peux planter mes concombres à côté de mes tomates ?,1,0.174
+q027,framboisier,taille,Comment je taille mes framboisiers après la récolte ?,1,0.201
+q028,framboisier,espacement,"Je fais une rangée de framboisiers, je les espace de combien ?",1,0.177
+q029,fraisier,espacement,"Je plante des fraisiers, je laisse combien de place entre eux ?",2,0.105
+q030,fraisier,hiver,Est-ce qu'il faut protéger les fraisiers pendant l'hiver ?,3,0.123
+q031,fraisier,plantation,Je peux planter mes fraisiers en automne ?,1,0.134
+q032,ail,plantation,Je plante mes gousses d'ail à quelle profondeur et avec quel écart ?,1,0.208
+q033,petit pois,semis,Quand est-ce que je peux semer mes petits pois ?,1,0.161
+q034,petit pois,entretien,"Mes petits pois ont des tiges toutes fines qui s'écroulent, que faire ?",1,0.19
+q035,haricot,récolte,Comment avoir des haricots verts pendant tout l'été ?,4,0.188
+q036,poivron,semis,Mes graines de poivron mettent combien de temps à lever ?,2,0.161

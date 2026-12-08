@@ -14,6 +14,17 @@ EMBEDDING_MODEL = "intfloat/multilingual-e5-small"
 QUERY_PREFIX = "query: "
 PASSAGE_PREFIX = "passage: "
 
+# Modèle de reranking (cross-encodeur) : lit la question et le chunk ensemble pour noter leur pertinence
+# Gratuit, local, multilingue, environ 0,1 milliard de paramètres, licence Apache 2.0
+RERANK_MODEL = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+# Nombre de candidats de la recherche sémantique que le cross-encodeur reclasse
+RERANK_CANDIDATES = 20
+
+# Méthode de recherche utilisée par l'assistant : "semantic", "hybrid" (+ BM25) ou "rerank" (+ cross-encodeur)
+# L'hybride a été écarté (R@4 de 80 % à 74 %, mesuré à l'étape 6)
+# Le reranking est retenu : R@8 de 89 % à 94 %, MRR de 0,68 à 0,74, aucune question cassée, +0,17 s par question (mesuré à l'étape 6)
+RETRIEVAL_MODE = "rerank"
+
 # Valeurs par défaut : 250 mots est la plus grande taille qui tient dans 512 tokens (mesuré à l'étape 4)
 DEFAULT_CHUNK_SIZE = 250
 # k = 8 : exactitude 83 % -> 90 %, sans perte sur les refus ni la fidélité, coût +50 % (mesuré à l'étape 6)

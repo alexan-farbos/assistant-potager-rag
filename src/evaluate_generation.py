@@ -7,8 +7,9 @@ import re
 import statistics
 import time
 
-from config import DEFAULT_CHUNK_SIZE, DEFAULT_TOP_K, JUDGE_MODEL, LLM_MODEL, PROJECT_DIR
+from config import DEFAULT_CHUNK_SIZE, DEFAULT_TOP_K, JUDGE_MODEL, LLM_MODEL, PROJECT_DIR, RETRIEVAL_MODE
 from rag import NOT_FOUND_MESSAGE, GardenAssistant, LLMUnavailableError, call_llm, provider_of
+from retrieval import RETRIEVAL_MODES
 
 # Jeu d'évaluation (versionné dans le dépôt) et dossier des résultats
 EVAL_SET_PATH = PROJECT_DIR / "eval" / "eval_set.csv"
@@ -138,13 +139,15 @@ def parse_judge_output(text):
     return None
 
 
-def run(chunk_size, top_k, model):
+def run(chunk_size, top_k, model, mode):
     """Generate, check and judge every answer of one configuration, saving progress after each step."""
-    config_name = f"{chunk_size}w_k{top_k}_{model}"
+    # La méthode n'apparaît dans le nom que si ce n'est pas la recherche sémantique, pour garder les noms des premiers résultats
+    mode_part = "" if mode == "semantic" else f"_{mode}"
+    config_name = f"{chunk_size}w_k{top_k}{mode_part}_{model}"
     path = RESULTS_DIR / f"generation_{config_name}.jsonl"
     questions = load_eval_set()
     results = load_saved_results(path)
-    assistant = GardenAssistant(chunk_size=chunk_size, top_k=top_k, model=model)
+    assistant = GardenAssistant(chunk_size=chunk_size, top_k=top_k, model=model, mode=mode)
     print(f"Configuration : {config_name} ({len(results)} réponses déjà enregistrées)\n")
 
     # Étape 1 : générer toutes les réponses (les réponses déjà enregistrées sont sautées)
@@ -230,13 +233,14 @@ def print_summary(questions, results, config_name):
 
 def main():
     """Read the configuration from the command line and run the evaluation."""
-    # Exemple : python src/evaluate_generation.py --chunk-size 250 --top-k 8
+    # Exemple : python src/evaluate_generation.py --chunk-size 250 --top-k 8 --mode rerank
     parser = argparse.ArgumentParser(description="Évalue les réponses de l'assistant sur le jeu d'évaluation.")
     parser.add_argument("--chunk-size", type=int, default=DEFAULT_CHUNK_SIZE)
     parser.add_argument("--top-k", type=int, default=DEFAULT_TOP_K)
     parser.add_argument("--model", default=LLM_MODEL)
+    parser.add_argument("--mode", default=RETRIEVAL_MODE, choices=RETRIEVAL_MODES)
     arguments = parser.parse_args()
-    run(arguments.chunk_size, arguments.top_k, arguments.model)
+    run(arguments.chunk_size, arguments.top_k, arguments.model, arguments.mode)
 
 
 if __name__ == "__main__":

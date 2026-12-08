@@ -19,8 +19,9 @@ from config import (
     LLM_PRICES_PER_MILLION_TOKENS,
     LLM_TEMPERATURE,
     LLM_THINKING_LEVEL,
+    RETRIEVAL_MODE,
 )
-from search import search
+from retrieval import retrieve
 
 # Lit le fichier .env (clés ANTHROPIC_API_KEY et GEMINI_API_KEY) pour que les librairies les trouvent
 load_dotenv()
@@ -171,9 +172,10 @@ def build_prompt(question, hits):
 class GardenAssistant:
     """Gardening assistant: loads the embedding model once, then answers questions with their sources."""
 
-    def __init__(self, chunk_size=DEFAULT_CHUNK_SIZE, top_k=DEFAULT_TOP_K, model=LLM_MODEL):
+    def __init__(self, chunk_size=DEFAULT_CHUNK_SIZE, top_k=DEFAULT_TOP_K, model=LLM_MODEL, mode=RETRIEVAL_MODE):
         self.chunk_size = chunk_size
         self.top_k = top_k
+        self.mode = mode
         self.model = model
         # Le modèle d'embedding est chargé une seule fois, puis réutilisé pour toutes les questions
         self.embedding_model = SentenceTransformer(EMBEDDING_MODEL)
@@ -181,7 +183,7 @@ class GardenAssistant:
     def answer(self, question):
         """Return the answer to a question, the sources it cites, and its latency, token counts and cost."""
         start = time.perf_counter()
-        hits = search(question, self.embedding_model, self.chunk_size, self.top_k)
+        hits = retrieve(question, self.embedding_model, self.chunk_size, self.top_k, self.mode)
         retrieval_seconds = time.perf_counter() - start
 
         response = call_llm(build_prompt(question, hits), model=self.model)
