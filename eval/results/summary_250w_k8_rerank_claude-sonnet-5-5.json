@@ -1,0 +1,15 @@
+{
+  "configuration": "250w_k8_rerank_claude-sonnet-5-5",
+  "refus_corrects": 1.0,
+  "faux_refus": 0.02857142857142857,
+  "bon_passage_retrouve": 0.9428571428571428,
+  "bon_passage_cite": 0.9428571428571428,
+  "reponses_exactes": 0.9142857142857143,
+  "reponses_partielles": 0.02857142857142857,
+  "exactitude_moyenne": 0.9285714285714286,
+  "reponses_jugees": "35 sur 35",
+  "fidelite": 1.0,
+  "temps_median_s": 2.2912487080029678,
+  "tokens_entree_moyens": 3638.1111111111113,
+  "cout_total_usd": 0.4118
+}

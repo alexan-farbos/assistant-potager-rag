@@ -45,6 +45,8 @@ LLM_THINKING_LEVEL = "LOW"
 # Source : page de tarifs d'Anthropic, relevée le 7 décembre 2026 (prompts de moins de 100 000 tokens)
 LLM_PRICES_PER_MILLION_TOKENS = {
     "claude-haiku-5-5": (0.10, 0.50),
+    # Claude Sonnet 5.5 : modèle plus puissant, testé pour comparaison (20 fois plus cher que Haiku)
+    "claude-sonnet-5-5": (2.0, 10.0),
     # Niveau gratuit de Gemini : aucun coût
     "gemini-3.5-flash-lite": (0.0, 0.0),
 }
