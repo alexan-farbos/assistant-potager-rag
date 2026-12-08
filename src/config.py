@@ -16,7 +16,8 @@ PASSAGE_PREFIX = "passage: "
 
 # Valeurs par défaut : 250 mots est la plus grande taille qui tient dans 512 tokens (mesuré à l'étape 4)
 DEFAULT_CHUNK_SIZE = 250
-DEFAULT_TOP_K = 4
+# k = 8 : exactitude 83 % -> 90 %, sans perte sur les refus ni la fidélité, coût +50 % (mesuré à l'étape 6)
+DEFAULT_TOP_K = 8
 
 # LLM qui rédige les réponses : Claude Haiku 5.5 (payant, environ 0,00015 $ par réponse)
 # Gemini gratuit a été abandonné pour l'assistant : 20 requêtes par jour sur les modèles Flash et indisponibilités fréquentes
