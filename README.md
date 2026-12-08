@@ -117,8 +117,8 @@ Le code n'utilise aucun framework RAG : chaque étape est une fonction courte, c
 
 ### Installation
 ```bash
-git clone <adresse du dépôt>
-cd <dossier du dépôt>
+git clone https://github.com/alexan-farbos/assistant-potager-rag.git
+cd assistant-potager-rag
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
